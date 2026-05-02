@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-CHARMS - Jenang Kudus</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+background:#0f0f0f;
+color:white;
+}
+
+.header{
+background:#3e2723;
+padding:15px;
+text-align:center;
+font-weight:bold;
+font-size:18px;
+}
+
+.menu{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+padding:10px;
+}
+
+.menu button{
+margin:5px;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#ffb300;
+font-weight:bold;
+cursor:pointer;
+}
+
+.section{
+display:none;
+padding:20px;
+}
+
+.card{
+background:#1e1e1e;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+}
+
+button{
+padding:8px;
+margin:5px;
+border-radius:8px;
+border:none;
+background:#ffb300;
+font-weight:bold;
+}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+width:80%;
+margin-top:10px;
+}
+
+.score{
+position:fixed;
+top:10px;
+right:10px;
+background:#ffffff22;
+padding:10px;
+border-radius:10px;
+}
+
+.music{
+position:fixed;
+bottom:10px;
+right:10px;
+background:#ffb300;
+border:none;
+padding:10px;
+border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">🔥 K-CHARMS GAME MOBILE</div>
+
+<div class="score">Score: <span id="score">0</span></div>
+
+<div class="menu">
+<button onclick="openTab('makna')">Makna</button>
+<button onclick="openTab('handmade')">Handmade</button>
+<button onclick="openTab('game')">Game</button>
+</div>
+
+<!-- MAKNA (TIDAK DIUBAH) -->
+<div id="makna" class="section">
+<h2>Makna Jenang Kudus</h2>
+
+<p>Jenang Kudus melambangkan kehidupan yang manis, penuh harapan, dan keberkahan. Dari rasa dan prosesnya, kita belajar kesabaran dan keteguhan hati dalam menghadapi hidup.</p>
+
+<p>Teksturnya yang lembut mencerminkan sikap rendah hati, empati, dan keharmonisan dalam bersosial. Kita diajarkan untuk tidak hanya kuat, tetapi juga lembut dalam bersikap.</p>
+
+<p>Proses pembuatannya yang lama mengajarkan bahwa kesuksesan tidak instan, tetapi membutuhkan kerja keras, ketelitian, dan konsistensi.</p>
+
+<p>Jenang juga hadir dalam acara adat sebagai simbol doa, harapan, dan kebahagiaan, serta menjadi bagian penting dari identitas budaya Kudus.</p>
+
+<p>Karena itu, generasi muda perlu menjaga dan melestarikannya agar tradisi ini tetap hidup di tengah perkembangan zaman.</p>
+</div>
+
+<!-- HANDMADE (TIDAK DIUBAH) -->
+<div id="handmade" class="section">
+<h2>Makna Handmade Jenangku 🧵</h2>
+
+<p>Jenang handmade dibuat dengan ketelatenan dan kesabaran, menghasilkan rasa khas yang tidak bisa digantikan oleh produksi massal.</p>
+
+<p>Prosesnya mencerminkan keaslian, kejujuran, dan dedikasi dalam berkarya tanpa jalan pintas.</p>
+
+<p>Setiap karya memiliki sentuhan pribadi pembuatnya, penuh usaha dan ketulusan yang memberi nilai lebih.</p>
+
+<p>Handmade juga mengajarkan bahwa hasil terbaik lahir dari proses yang sungguh-sungguh dan penuh hati.</p>
+</div>
+
+<!-- GAME -->
+<div id="game" class="section">
+<h2>🎮 GAME K-CHARMS</h2>
+
+<div class="card">
+<button onclick="startQuiz()">Quiz (10 Soal)</button>
+<button onclick="startTebak()">Tebak Kata (10)</button>
+<button onclick="startPuzzle()">Puzzle (10)</button>
+</div>
+
+<div id="gameArea"></div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="musik.mp3">
+</audio>
+<button class="music">▶</button>
+
+<script>
+
+let score=0;
+function add(){score+=10;document.getElementById("score").innerText=score;}
+
+function openTab(id){
+document.querySelectorAll('.section').forEach(x=>x.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+openTab('makna');
+
+/* QUIZ 10 */
+let q=0;
+function startQuiz(){
+q=0;
+showQuiz();
+}
+
+function showQuiz(){
+let html=`<p>Jenang berasal dari?</p>
+<button onclick="okQuiz()">Kudus</button>
+<button onclick="nextQuiz()">Jakarta</button>`;
+document.getElementById("gameArea").innerHTML=html;
+}
+
+function okQuiz(){add();nextQuiz();}
+function nextQuiz(){q++;if(q<10)showQuiz();}
+
+/* TEBAK 10 */
+let t=0;
+let words=["jenang","kudus","manis","lembut","budaya","tradisi","sabar","berkah","handmade","adat"];
+
+function startTebak(){
+t=0;showTebak();
+}
+
+function showTebak(){
+document.getElementById("gameArea").innerHTML=
+`<p>Tebak: ${words[t]}</p>
+<input id="inp">
+<button onclick="cekTebak()">OK</button>`;
+}
+
+function cekTebak(){
+if(inp.value==words[t])add();
+t++;if(t<10)showTebak();
+}
+
+/* PUZZLE 10 */
+let p=0;
+
+function startPuzzle(){
+p=0;showPuzzle();
+}
+
+function showPuzzle(){
+let w=words[p].split("").sort().join(" ");
+document.getElementById("gameArea").innerHTML=
+`<p>Susun: ${w}</p>
+<input id="pinp">
+<button onclick="cekPuzzle()">OK</button>`;
+}
+
+function cekPuzzle(){
+if(pinp.value==words[p])add();
+p++;if(p<10)showPuzzle();
+}
+
+</script>
+
+</body>
+</html>
